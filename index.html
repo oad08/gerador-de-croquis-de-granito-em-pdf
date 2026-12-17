@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HD Marmoraria - Designer</title>
 <meta name="claude:search" content="Gerador de croqui técnico para peças de granito e mármore: a pessoa digita comprimento, largura e espessura da bancada, marca rodabanca e testeira com suas alturas, e vê na hora o desenho cotado com vista frontal, vista lateral e planta. Baixa um PDF A4 com cotas, lista de peças com área em m² e carimbo. Também desenha cuba retangular, redonda ou oval, cooktop, recortes e furos de torneira, com a posição cotada, e faz croqui de tampo redondo ou oval com testeira em volta. Parecido com um desenho de marmoraria ou ficha de corte. Traz a logo da HD Marmoraria no cabeçalho e no carimbo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#22262b">
+<meta name="apple-mobile-web-app-title" content="HD Designer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -419,6 +424,8 @@ const h=window.claude?.hot;
 h?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.pecas&&d.pecas.length){S=d;$('cliente').value=S.cliente;$('obra').value=S.obra}all()};
 h?.ready?h.ready(start):start(null);
+// app instalável e offline no site (fora do claude.ai)
+if(!window.claude&&location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.claude?.use?.('downloads').then(x=>{dl=x;if(!x)$('msg').textContent='Download indisponível nesta visualização.'}).catch(()=>{});
 }
 </script>

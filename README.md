@@ -20,6 +20,8 @@ App de uma página (`index.html`) para marmoraria. Você entra com as medidas da
 
 Abra https://oad08.github.io/gerador-de-croquis-de-granito-em-pdf/ em qualquer navegador. Não precisa de login.
 
+Dá para instalar como aplicativo, com a logo da HD Marmoraria como ícone. No Chrome: ⋮ → Transmitir, salvar e compartilhar → Instalar página como app. No Edge: … → Aplicativos → Instalar este site como um aplicativo. No celular: Adicionar à tela inicial. Depois da primeira visita, o app abre mesmo sem internet.
+
 ### No claude.ai
 
 Abra o link do app com a sua conta do claude.ai. O botão **Baixar PDF** pede confirmação e salva o arquivo.
@@ -37,4 +39,5 @@ Os dados digitados ficam salvos no próprio navegador (`localStorage`), separado
 ## Arquivos
 
 - `index.html`: o app inteiro, com a logo embutida.
+- `manifest.webmanifest`, `icons/`, `sw.js`: deixam o site instalável como app e funcionando sem internet.
 - `jspdf.umd.min.js`: [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (licença MIT), que gera o PDF.

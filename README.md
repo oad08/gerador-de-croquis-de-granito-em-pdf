@@ -16,6 +16,10 @@ App de uma página (`index.html`) para marmoraria. Você entra com as medidas da
 
 ## Como usar
 
+### Pelo site
+
+Abra https://oad08.github.io/gerador-de-croquis-de-granito-em-pdf/ em qualquer navegador. Não precisa de login.
+
 ### No claude.ai
 
 Abra o link do app com a sua conta do claude.ai. O botão **Baixar PDF** pede confirmação e salva o arquivo.

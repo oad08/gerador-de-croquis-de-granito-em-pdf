@@ -6,10 +6,10 @@ App de uma página (`index.html`) para marmoraria. Você entra com as medidas da
 
 ## O que faz
 
-- **Bancada:** comprimento, largura e espessura (em cm).
+- **Bancada ou tampo:** formato retangular, redondo (diâmetro) ou oval (comprimento × largura), e espessura (em cm). Tampo redondo ou oval pode ter testeira curva em volta, calculada pelo perímetro.
 - **Rodabanca** (sobre a bancada): altura, espessura e lados (fundo, lateral esquerda, lateral direita).
 - **Testeira** (sob a bancada): altura, espessura e lados (frente, lateral esquerda, lateral direita).
-- **Recortes e aberturas:** cuba (com altura), cooktop, recorte retangular, furo de torneira e furo. A posição é medida a partir da borda esquerda e da frente.
+- **Recortes e aberturas:** cuba retangular, redonda ou oval (com altura), cooktop, recorte retangular, furo de torneira e furo. A posição é medida a partir da borda esquerda e da frente: até a beirada nos retangulares, até o centro nos redondos e ovais.
 - **Vistas** no 1º diedro (NBR 10067): frontal, lateral esquerda e planta, com cotas encadeadas.
 - **Lista de peças** com área em m² e carimbo com a logo da HD Marmoraria, cliente, obra, peça, material, observações, data, escala e folha.
 - **Várias peças por projeto:** uma folha do PDF para cada peça.

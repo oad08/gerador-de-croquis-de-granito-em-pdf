@@ -1,4 +1,6 @@
-# Gerador de croquis de granito em PDF
+# HD Marmoraria - Designer
+
+Gerador de croquis de granito em PDF.
 
 App de uma página (`index.html`) para marmoraria. Você entra com as medidas da peça e ele desenha o croqui cotado e gera um PDF A4 paisagem.
 

@@ -82,7 +82,7 @@ textarea{min-height:60px;resize:vertical}
 </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="jspdf.umd.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';document.head.appendChild(s)"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -364,8 +364,12 @@ let dl=null;
 $('pdf').addEventListener('click',async()=>{
   const m=$('msg');
   if(!window.jspdf){m.textContent='A biblioteca de PDF ainda não carregou. Tente de novo em instantes.';return}
-  if(!dl){m.textContent='Download indisponível nesta visualização. Abra o app no claude.ai para baixar o PDF.';return}
   const nome=('croqui-'+(S.cliente||S.obra||'granito')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'')+'.pdf';
+  const ok='PDF salvo ('+S.pecas.length+' folha'+(S.pecas.length>1?'s':'')+').';
+  if(!dl){ // fora do claude.ai: download comum do navegador
+    if(window.claude){m.textContent='Download indisponível nesta visualização.';return}
+    const u=URL.createObjectURL(pdf()),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent=ok;return}
   try{m.textContent='Gerando PDF…';await dl.save({filename:nome,data:pdf()});m.textContent='PDF salvo ('+S.pecas.length+' folha'+(S.pecas.length>1?'s':'')+').'}
   catch(err){m.textContent=err&&err.code==='declined'?'Download cancelado.':'Não foi possível salvar o PDF ('+(err&&err.code||'erro')+').'}
 });

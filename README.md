@@ -16,8 +16,21 @@ App de uma página (`index.html`) para marmoraria. Você entra com as medidas da
 
 ## Como usar
 
-Abra o `index.html` no navegador. O PDF é gerado com [jsPDF](https://github.com/parallax/jsPDF) 2.5.1, carregado do cdnjs.
+### No claude.ai
 
-O botão **Baixar PDF** usa a função de download dos artifacts do claude.ai (`claude.use("downloads")`). Abrindo o arquivo direto no navegador, fora do claude.ai, a prévia funciona, mas o botão avisa que o download não está disponível.
+Abra o link do app com a sua conta do claude.ai. O botão **Baixar PDF** pede confirmação e salva o arquivo.
 
-Os dados digitados ficam salvos no `localStorage` do navegador.
+### No computador, sem o claude.ai
+
+1. No GitHub, clique em **Code → Download ZIP** e extraia a pasta.
+2. Dê dois cliques no `index.html`. Ele abre no navegador.
+3. Use normalmente. O botão **Baixar PDF** salva o arquivo na pasta de downloads.
+
+Mantenha o `index.html` e o `jspdf.umd.min.js` na mesma pasta: assim o app funciona até sem internet. Se o `jspdf.umd.min.js` faltar, o app busca a biblioteca no cdnjs.
+
+Os dados digitados ficam salvos no próprio navegador (`localStorage`), separados em cada computador e navegador.
+
+## Arquivos
+
+- `index.html`: o app inteiro, com a logo embutida.
+- `jspdf.umd.min.js`: [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 (licença MIT), que gera o PDF.
